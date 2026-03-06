@@ -1,0 +1,28 @@
+﻿@page "/bind-after"
+@rendermode InteractiveServer
+
+<h3>Exemplo de <code>@("@bind:after")</code></h3>
+
+
+@*********************************************************@
+@* O bind:after serve para executar código imediatamente *@
+@* APÓS a atualização do valor de um @bind               *@
+@*********************************************************@
+
+<p>
+    Digite algo:
+    <input @bind="Nome" @bind:after="AoAtualizarNome"/>
+</p>
+
+<p style="font-size: 30px; color: blue;">Nome digitado: @Nome</p>
+
+
+@code {
+    string Nome = "";
+
+
+    private void AoAtualizarNome()
+    {
+        Console.WriteLine($"O valor do Nome foi atualizado para: {Nome}");
+    }
+}

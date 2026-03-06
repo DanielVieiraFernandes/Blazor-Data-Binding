@@ -1,0 +1,35 @@
+﻿@page "/bind-format-data"
+@rendermode InteractiveServer
+
+<h4>Exemplo de <code>@("@bind:format")</code> com Data</h4>
+
+@*************************************************************************@
+@* O @bind:format é usado quando você quer mostrar um valor formatado    *@
+@* (Como moeda, datas, casas decimais) e ainda permitir que o usuário    *@
+@* edite, mantendo a propriedade sincronizada no tipo original.          *@
+@*************************************************************************@
+
+@*************************************************************************@
+@*                          !!! IMPORTANTE !!!                           *@
+@* A cultura atual da aplicação influência a interpretação dos valores   *@
+@*************************************************************************@
+
+<p>
+    <label>data de nascimento: </label>
+    <input type="text" @bind="dataNascimento" @bind:format="dd/MM/yyyy" />
+</p>
+
+<p>
+    <b>Data no modelo: @dataNascimento.ToString("dd/MM/yyyy")</b>
+    <h6>Este valor é formatado com ToString("dd/MM/yyyy")</h6>
+</p>
+
+<p>
+    <b>Data completa para DEBUG: @dataNascimento</b>
+    <h6>Este é o valor armazenado com hh:mm:ss - 00:00:00</h6>
+</p>
+
+
+@code {
+    DateTime dataNascimento = new DateTime(2025, 8, 25);
+}

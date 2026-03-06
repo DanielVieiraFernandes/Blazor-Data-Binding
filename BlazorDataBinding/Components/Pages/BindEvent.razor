@@ -1,0 +1,27 @@
+﻿@page "/bind-event"
+@rendermode InteractiveServer
+
+<h3>Exemplo com <code>@("bind:event")</code></h3>
+
+<h3 style="color: red;">1- Usando bind padrão (usa onchange)</h3>
+<p>Digite algo:</p>
+<input @bind="texto1"/>
+<p style="font-size: 20px">Valor atual: @texto1</p>
+
+<hr />
+
+@****************************************************************@
+@* O bind:event troca o evento que dispara a atualização do     *@
+@* valor, usando a sintaxe: @bind:event="{EVENT}"               *@
+@****************************************************************@
+
+<h3 style="color: blue;">2- Usando bind-event (com oninput)</h3>
+<p>Digite algo:</p>
+<input @bind="texto2" @bind:event="oninput"/>
+
+<p style="font-size: 20px;">Valor atual: @texto2</p>
+
+@code {
+    string texto1 = "";
+    string texto2 = "";
+}

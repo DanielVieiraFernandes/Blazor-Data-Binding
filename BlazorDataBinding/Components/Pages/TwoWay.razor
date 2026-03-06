@@ -1,0 +1,18 @@
+﻿@page "/two-way"
+@rendermode InteractiveServer
+
+<h3>Exemplo Two-Way DataBinding</h3>
+
+@*************************************************************@
+@* O binding padrão (@bind) usa o evento onchange do HTML    *@
+@* que só é disparado quando o elemento perde o foco         *@
+@* (ao pressionar TAB ou clicar em outro elemento)           *@
+@*************************************************************@
+<p><b>O nome será alterado quando o input perder o foco</b></p>
+
+<input @bind="nome"/>
+<p style="font-size: 40px;">Nome digitado: @nome</p>
+
+@code {
+    string nome = "Maria";
+}
